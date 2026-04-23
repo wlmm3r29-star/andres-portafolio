@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrés Cely | Financial Analysis & Automation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #182244;
+      --text: #eef3ff;
+      --muted: #b8c4e3;
+      --accent: #63b3ff;
+      --accent-2: #7ef0c9;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 16px 40px rgba(0,0,0,.25);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #09101f 0%, #0d1330 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 12, 26, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .3px;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 14px;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #8cd0ff);
+      color: #06101c;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 22px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .service, .project, .dashboard, .contact {
+      padding: 22px;
+    }
+
+    .service h3, .project h3, .dashboard h3, .contact h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .service p, .project p, .dashboard p, .contact p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(99,179,255,.10);
+      border: 1px solid rgba(99,179,255,.18);
+      color: #cae7ff;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .project .meta, .dashboard .meta {
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: .82rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .screenshot {
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 90px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 70px);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .screenshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: .84rem;
+      color: #9fb0d8;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .qr-box {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+    }
+
+    .qr-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,.2);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: .84rem;
+      text-align: center;
+      padding: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .contact-wrap, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Andrés Cely</div>
+      <div class="nav-links">
+        <a href="#about">Perfil</a>
+        <a href="#services">Qué hago</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#contact">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="card hero-card">
+        <div class="eyebrow">Financial Analysis • BI • Automation</div>
+        <h1>Análisis financiero, control y automatización útil.</h1>
+        <p class="subtitle">
+          Portafolio breve para mostrar cómo convierto datos en seguimiento, visibilidad y mejora de procesos en frentes como cartera, facturación, reporting ejecutivo y controles internos.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Ver proyectos</a>
+          <a class="btn btn-secondary" href="#contact">Contacto</a>
+        </div>
+        <div class="tags" style="margin-top:20px;">
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Python</span>
+          <span class="tag">Automatización</span>
+          <span class="tag">IA aplicada</span>
+        </div>
+      </div>
+
+      <div class="card stats">
+        <div class="stat">
+          <strong>Control</strong>
+          <span>Procesos financieros y operativos con trazabilidad y seguimiento.</span>
+        </div>
+        <div class="stat">
+          <strong>BI útil</strong>
+          <span>Dashboards para decidir, no solo para mostrar datos.</span>
+        </div>
+        <div class="stat">
+          <strong>Automatización</strong>
+          <span>Reducción de tareas repetitivas y validaciones manuales.</span>
+        </div>
+        <div class="stat">
+          <strong>Impacto</strong>
+          <span>Visibilidad, eficiencia y soporte a la toma de decisiones.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Perfil</h2>
+          <p>Profesional orientado a análisis financiero, control operativo, cartera, facturación y mejora de procesos. Mi enfoque no es solo el dato: me interesa el proceso detrás del dato y el impacto en el negocio.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card service">
+          <h3>Análisis financiero</h3>
+          <p>Seguimiento a ingresos, presupuesto, rentabilidad, variaciones, KPIs y reporting ejecutivo para visibilidad y toma de decisiones.</p>
+        </div>
+        <div class="card service">
+          <h3>Control de operación</h3>
+          <p>Apoyo a procesos de cartera, facturación, WIP, conciliaciones y seguimiento de excepciones con trazabilidad y foco en eficiencia.</p>
+        </div>
+        <div class="card service">
+          <h3>Automatización</h3>
+          <p>Automatización de tareas repetitivas, validaciones y consolidaciones con herramientas como Excel, Power BI, Python e IA aplicada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Qué puedo hacer</h2>
+          <p>Capacidades alineadas con roles de análisis, control, reporting y mejora continua.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card service">
+          <h3>Dashboards ejecutivos y operativos</h3>
+          <p>Indicadores de cartera, facturación, presupuesto, tesorería, ingresos y rentabilidad con foco en control y alertas.</p>
+        </div>
+        <div class="card service">
+          <h3>Validaciones y controles internos</h3>
+          <p>IVA, retenciones, cruces entre módulos, conciliaciones, revisión de terceros y checks previos al cierre.</p>
+        </div>
+        <div class="card service">
+          <h3>Soluciones internas ligeras</h3>
+          <p>Herramientas simples publicadas o versionadas en GitHub para centralizar tareas repetitivas y facilitar acceso a información.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Proyectos y ejemplos</h2>
+          <p>Usa esta sección para mostrar 3 a 5 casos. Cambia el texto y reemplaza las imágenes de ejemplo por tus capturas reales.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card project">
+          <div class="screenshot">Aquí va captura del dashboard o del proceso</div>
+          <div class="meta">Power BI • Finanzas</div>
+          <h3>Dashboard ejecutivo financiero</h3>
+          <p>Seguimiento de ingresos, presupuesto, facturación, cartera y alertas para dar visibilidad a la dirección.</p>
+          <div class="tags">
+            <span class="tag">Ingresos</span>
+            <span class="tag">Presupuesto</span>
+            <span class="tag">KPIs</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="screenshot">Aquí va captura de cartera / aging / recaudo</div>
+          <div class="meta">Control • Cartera</div>
+          <h3>Seguimiento de cartera y recaudo</h3>
+          <p>Visualización de aging, vencimientos, recaudo, clientes críticos y cumplimiento para anticipar riesgo de cartera.</p>
+          <div class="tags">
+            <span class="tag">Aging</span>
+            <span class="tag">DSO</span>
+            <span class="tag">Recaudo</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="screenshot">Aquí va captura de la app o del flujo</div>
+          <div class="meta">Python • GitHub</div>
+          <h3>Automatización de proceso repetitivo</h3>
+          <p>Solución interna ligera para validar datos, consolidar archivos o automatizar una tarea administrativa recurrente.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Automatización</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="screenshot">Aquí va captura de validaciones o tabla de control</div>
+          <div class="meta">Contabilidad • Control</div>
+          <h3>Validación de IVA y retenciones</h3>
+          <p>Cruce de tablas maestras y reglas tributarias para detectar inconsistencias y reducir errores manuales.</p>
+          <div class="tags">
+            <span class="tag">IVA</span>
+            <span class="tag">Retenciones</span>
+            <span class="tag">Checks</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboards">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Dashboards</h2>
+          <p>Puedes mostrar capturas estáticas o, si el dashboard es público, un embed interactivo.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card dashboard">
+          <h3>Opción 1: capturas estáticas</h3>
+          <div class="screenshot">Reemplaza este bloque por una imagen: assets/dashboard-1.png</div>
+          <p>Es la opción más segura para portafolio, porque no expone datos ni depende de accesos externos.</p>
+        </div>
+
+        <div class="card dashboard">
+          <h3>Opción 2: Power BI embebido</h3>
+          <div class="screenshot">
+            <div style="padding:16px; text-align:center;">
+              Aquí puedes pegar un <strong>iframe</strong> si el dashboard está publicado para web o embebido con acceso permitido.
+            </div>
+          </div>
+          <p>Úsalo solo si el reporte puede mostrarse públicamente o si tienes una versión demo sin datos sensibles.</p>
+          <div class="note">Consejo: para entrevista, normalmente es mejor mostrar capturas o una versión demo limpia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-wrap">
+      <div class="card contact">
+        <h3>Contacto</h3>
+        <p>Deja aquí tus canales de contacto y el enlace a tu LinkedIn.</p>
+        <ul class="list">
+          <li>Correo: tu_correo@ejemplo.com</li>
+          <li>LinkedIn: linkedin.com/in/tu-perfil</li>
+          <li>GitHub: github.com/tuusuario</li>
+          <li>Ciudad: Bogotá, Colombia</li>
+        </ul>
+
+        <div class="qr-box">
+          <div class="qr-placeholder">Aquí va tu QR</div>
+          <div>
+            <strong>Versión QR para entrevista presencial</strong>
+            <p class="note" style="margin-top:8px;">Puedes imprimir este QR en una hoja junto a tu CV para que abran el portafolio desde el celular.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card contact">
+        <h3>Cómo publicarlo rápido</h3>
+        <ul class="list">
+          <li>Crea un repositorio en GitHub, por ejemplo: <strong>portfolio</strong>.</li>
+          <li>Sube este archivo como <strong>index.html</strong>.</li>
+          <li>Crea una carpeta <strong>assets/</strong> y guarda ahí las capturas de tus dashboards.</li>
+          <li>En GitHub, activa <strong>Settings → Pages</strong> y publica desde la rama principal.</li>
+          <li>Genera un QR con la URL pública y agrégalo a tu CV o a una hoja de apoyo.</li>
+        </ul>
+        <p class="note">Si quieres, después te ayudo a reemplazar los textos y dejarlo 100% con tu contenido real.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Portafolio base para GitHub Pages • Personaliza textos, capturas y enlaces antes de publicarlo.
+  </footer>
+</body>
+</html>
